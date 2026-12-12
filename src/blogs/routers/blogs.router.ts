@@ -1,26 +1,3 @@
-/*import { Router } from 'express';
-import { getBlogListHandler } from './handlers/get-blog-list.handler';
-import { getBlogHandler } from './handlers/get-blog.handler';
-import { createBlogHandler } from './handlers/create-blog.handler';
-import { updateBlogHandler } from './handlers/update-blog.handler';
-import { deleteBlogHandler } from './handlers/delete-blog.handler';
-import { BLOGS_ROUTES } from '../constants/blogs.paths';
-
-export const blogsRouter = Router({});
-
-// Пути маршрутов берём из констант модуля, а не из строковых литералов.
-blogsRouter
-  .get(BLOGS_ROUTES.ROOT, getBlogListHandler)
-
-  .get(BLOGS_ROUTES.BY_ID, getBlogHandler)
-
-  .post(BLOGS_ROUTES.ROOT, createBlogHandler)
-
-  .put(BLOGS_ROUTES.BY_ID, updateBlogHandler)
-
-  .delete(BLOGS_ROUTES.BY_ID, deleteBlogHandler);*\
-*/
-
 import { Router } from 'express';
 import { getBlogListHandler } from './handlers/get-blog-list.handler';
 import { getBlogHandler } from './handlers/get-blog.handler';
@@ -35,11 +12,8 @@ import { BLOGS_ROUTES } from '../constants/blogs.paths';
 
 export const blogsRouter = Router({});
 
-// Все эндпоинты блогов доступны только супер-админу (Basic Auth).
-blogsRouter.use(superAdminGuardMiddleware);
+// Убрали глобальный blogsRouter.use(superAdminGuardMiddleware)
 
-// Каждая цепочка: валидация -> проверка её результата -> handler.
-// Пути маршрутов берём из констант модуля, а не из строковых литералов.
 blogsRouter
   .get(BLOGS_ROUTES.ROOT, getBlogListHandler)
 
@@ -48,28 +22,29 @@ blogsRouter
     idValidation,
     inputValidationResultMiddleware,
     getBlogHandler,
-    )
+  )
 
- .post(
-  BLOGS_ROUTES.ROOT,
-  blogInputDtoValidation,
-  inputValidationResultMiddleware,
-  createBlogHandler,
-)
+  .post(
+    BLOGS_ROUTES.ROOT,
+    superAdminGuardMiddleware, // Добавили сюда
+    blogInputDtoValidation,
+    inputValidationResultMiddleware,
+    createBlogHandler,
+  )
 
-.put(
-  BLOGS_ROUTES.BY_ID,
-  idValidation,
-  blogInputDtoValidation,
-  inputValidationResultMiddleware,
-  updateBlogHandler,
-)
-   
-.delete(
-  BLOGS_ROUTES.BY_ID,
-  idValidation,
-  inputValidationResultMiddleware,
-  deleteBlogHandler,
-)
- 
-  
+  .put(
+    BLOGS_ROUTES.BY_ID,
+    superAdminGuardMiddleware, // Добавили сюда
+    idValidation,
+    blogInputDtoValidation,
+    inputValidationResultMiddleware,
+    updateBlogHandler,
+  )
+
+  .delete(
+    BLOGS_ROUTES.BY_ID,
+    superAdminGuardMiddleware, // Добавили сюда
+    idValidation,
+    inputValidationResultMiddleware,
+    deleteBlogHandler,
+  );
