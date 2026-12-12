@@ -9,7 +9,7 @@ export const blogsRepository = {
     return db.blogs;
   },
 
-  findById(id: number): Blog | null {
+  findById(id: string): Blog | null {
     // Если ничего не нашли, find вернёт undefined — приводим к null.
     return db.blogs.find((d) => d.id === id) ?? null;
   },
@@ -34,7 +34,7 @@ export const blogsRepository = {
   const nextId = lastBlog ? Number(lastBlog.id) + 1 : 1;
 
   const created: Blog = {
-    id: nextId, // Превращаем обратно в строку, так как id в Blog — string
+    id: String(nextId), // Превращаем обратно в строку, так как id в Blog — string
     ...newBlog,
   };
 
@@ -55,7 +55,7 @@ export const blogsRepository = {
     db.blogs[index] = { ...db.blogs[index], ...blog };
     return true;
   },*/
-update(id: number, blog: Omit<Blog, 'id' | 'createdAt'>): boolean {
+update(id: string, blog: Omit<Blog, 'id' | 'createdAt'>): boolean {
   // Ищем сам объект блога
   const existingBlog = db.blogs.find((d) => d.id === id);
 
@@ -81,7 +81,7 @@ update(id: number, blog: Omit<Blog, 'id' | 'createdAt'>): boolean {
 
 
   // Возвращает true, если блог найден и удалён, иначе false.
-  delete(id: number): boolean {
+  delete(id: string): boolean {
     const index = db.blogs.findIndex((d) => d.id === id);
 
     if (index === -1) {

@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
-import { db } from '../../../db/in-memory.db';
 import { HttpStatus } from '../../../core/types/http-statuses';
 import { createErrorMessages } from '../../../core/utils/error.utils';
+import { postsRepository } from '../../repositories/posts.repository';
 
 export function getPostHandler(req: Request<{ id: string }>, res: Response) {
-  const post = db.posts.find((d) => d.id === +req.params.id);
+  const post = postsRepository.findById(req.params.id);
 
   if (!post) {
     res

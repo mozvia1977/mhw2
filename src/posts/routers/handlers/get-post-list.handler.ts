@@ -1,7 +1,8 @@
 import { Request, Response } from 'express';
-import { db } from '../../../db/in-memory.db';
 import { HttpStatus } from '../../../core/types/http-statuses';
+import { postsRepository } from '../../repositories/posts.repository';
 
 export function getPostListHandler(req: Request, res: Response) {
-  res.status(HttpStatus.Ok).send(db.posts);
+  const posts = postsRepository.findAll();
+  res.status(HttpStatus.Ok).send(posts);
 }

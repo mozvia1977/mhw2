@@ -25,7 +25,7 @@ export function createBlogHandler(
 
   const newBlog: Blog = {
     // 1. Превращаем строку в число через Number(), прибавляем 1, превращаем обратно в string
-    id: lastBlog?.id ? (Number(lastBlog.id) + 1) : 1, 
+    id: lastBlog?.id ? (String((lastBlog.id) + 1)) : "1", 
     name: req.body.name,
     description: req.body.description,
     websiteUrl: req.body.websiteUrl,
