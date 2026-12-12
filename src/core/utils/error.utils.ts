@@ -1,8 +1,8 @@
 import { ValidationErrorType } from '../types/validation-error';
 
-// Оборачивает список ошибок в единый формат ответа: { errorMessages: [...] }.
+// Оборачивает список ошибок в единый формат ответа: { errorsMessages: [...] }.
 export const createErrorMessages = (
   errors: ValidationErrorType[],
-): { errorMessages: ValidationErrorType[] } => {
-  return { errorMessages: errors };
+): { errorsMessages: ValidationErrorType[] } => {
+  return { errorsMessages: errors };
 };
